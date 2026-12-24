@@ -1,0 +1,11 @@
+.DS_Store
+*.app
+.claude/
+Icon?
+# matière de fabrication, gardée en local
+dev/work/
+maquettes/
+dev/archives/
+dev/docs/pdf/anciens/
+dev/docs/pdf-src/*.html
+__pycache__/

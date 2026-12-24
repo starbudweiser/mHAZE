@@ -1,0 +1,14 @@
+{
+  "nom": "mHAZE",
+  "lettre": 0,
+  "accent": "#1f7f92",
+  "version": "1.0.0",
+  "date": ["24 décembre 2026", "December 24, 2026"],
+  "collection": "DESKTOP MAC TOOLKIT",
+  "auteurs": "Starbudweiser & Claude Code (Anthropic)",
+  "licence": "MIT",
+  "icone": "../../../assets/mHAZE_1024.png",
+  "img": "../img",
+  "sortie": "../pdf",
+  "documents": ["conception", "interface", "documentation"]
+}
