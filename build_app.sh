@@ -16,7 +16,7 @@ OUT=dev/work/build; APP="$OUT/$NAME.app"
 for f in Socle InterfaceZoom TitleBand; do [ -f "$SOCLE/$f.swift" ] && cp "$SOCLE/$f.swift" Sources/; done
 for f in Updater UpdaterView; do [ -f "$TOOLS/shared/$f.swift" ] && cp "$TOOLS/shared/$f.swift" Sources/; done
 sed -i '' -e "s/St.phan/l'auteur/g" Sources/{Socle,TitleBand,InterfaceZoom,Updater,UpdaterView}.swift
-[ -f assets/mHAZE.icns ] || ./assets/make_icon.sh
+[ -f assets/mHAZE.icns ] && [ -f assets/compile/Assets.car ] || ./assets/make_icon.sh
 
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$OUT/obj"
 ARCHS=(arm64); [ -n "${UNIVERSAL:-}" ] && ARCHS=(arm64 x86_64)
@@ -26,6 +26,7 @@ lipo -create $BINS -output "$APP/Contents/MacOS/mHAZE"
 [ -n "${DEV:-}" ] || strip -x "$APP/Contents/MacOS/mHAZE"
 sed -e "s/__ID__/$ID/g" -e "s/__NAME__/$NAME/g" -e "s/__VERSION__/$VERSION/g" -e "s/__BUILD__/$BUILD/g" Resources/Info.plist > "$APP/Contents/Info.plist"
 cp assets/mHAZE.icns "$APP/Contents/Resources/AppIcon.icns"
+cp assets/compile/Assets.car "$APP/Contents/Resources/"
 cp -R Resources/fonts Resources/*.lproj "$APP/Contents/Resources/"
 SIGN_RUNTIME=1 "$TOOLS/sign_app.sh" "$APP"
 echo "OK : $APP"

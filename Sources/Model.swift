@@ -5,7 +5,7 @@ import SwiftUI
 
 enum Brand {
     static let name = "mHAZE"
-    static let color = Socle.dynamic(dark: (0.596, 0.847, 0.890, 1), light: (0.086, 0.310, 0.353, 1))
+    static let color = Socle.dynamic(dark: (0.969, 0.765, 0.145, 1), light: (0.541, 0.353, 0, 1))
 }
 
 @MainActor
