@@ -43,7 +43,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         }
         DistributedNotificationCenter.default().addObserver(forName: Self.showNote, object: me, queue: .main) { _ in MainActor.assumeIsolated { AppDelegate.shared?.showMain() } }
         DistributedNotificationCenter.default().addObserver(forName: Notification.Name("AppleInterfaceThemeChangedNotification"), object: nil, queue: .main) { _ in
-            MainActor.assumeIsolated { Model.shared.objectWillChange.send(); FocusWatcher.shared.refresh() }
+            MainActor.assumeIsolated { Model.shared.objectWillChange.send(); Presence.shared.update(); FocusWatcher.shared.refresh() }
         }
         let m = Model.shared
         m.preview = true; m.config = Config.load(); m.preview = false

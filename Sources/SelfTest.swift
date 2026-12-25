@@ -57,6 +57,16 @@ enum SelfTest {
         check("barre et Dock masqués", EdgeZone.zones(screen: scr, visible: scr).isEmpty)
         check("fenêtres nettes", Engine.sharp([1: .below(11), 2: .top], ws) == [1: [ws[0].frame, ws[1].frame]])
         check("aucune marge sous la barre", EdgeZone.zones(screen: scr, visible: vis, spread: 40)[0].frame.height == 31)
+        // Saisie d'un raccourci : l'ancien est retiré, puis remis. Combinaison rare, pour ne gêner aucune appli.
+        Model.shared.preview = true
+        Model.shared.config.shortcut = Shortcut(keyCode: 105, modifiers: 0x1B00, label: "⌃⌥⇧⌘F13")
+        _ = HotKey.register(Model.shared.config.shortcut)
+        Model.shared.recording = true
+        check("saisie : ancien raccourci retiré", !HotKey.isActive)
+        Model.shared.recording = false
+        check("saisie finie : raccourci remis", HotKey.isActive)
+        HotKey.suspend()
+        Model.shared.config = Config()
         check("textes complets : \(L.problems())", L.problems().isEmpty)
         // Aucun texte à une ligne plus large que sa place, dans les 4 langues et aux 4 tailles.
         let m = Model.shared; m.preview = true; m.config.split = true

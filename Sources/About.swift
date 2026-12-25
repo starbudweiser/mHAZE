@@ -64,6 +64,7 @@ enum About {
         let views: [NSView] = [icon, label(Brand.name, size: 17, bold: true),
                                label(L.t("about.version", info["CFBundleShortVersionString"] as? String ?? "?", info["CFBundleVersion"] as? String ?? "?"), secondary: true),
                                label(L.t("about.tagline")), label("Starbudweiser & Claude Code (Anthropic)", bold: true),
+                               label(L.t("about.license")), label(L.t("about.disclaimer"), secondary: true), label(L.t("about.credit"), secondary: true),
                                label("DESKTOP MAC TOOLKIT", secondary: true), link]
         let stack = NSStackView(views: views)
         stack.orientation = .vertical; stack.alignment = .centerX; stack.spacing = 12

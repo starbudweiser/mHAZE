@@ -154,6 +154,7 @@ enum HotKey {
     }
     /// Pendant la saisie d'un nouveau raccourci, l'ancien ne doit pas se déclencher.
     static func suspend() { if let r = ref { UnregisterEventHotKey(r); ref = nil } }
+    static var isActive: Bool { ref != nil }
 
     static func flags(_ carbon: UInt32) -> NSEvent.ModifierFlags {
         var f: NSEvent.ModifierFlags = []

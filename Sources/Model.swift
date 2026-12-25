@@ -13,7 +13,13 @@ final class Model: ObservableObject {
     static let shared = Model()
     @Published var config = Config() { didSet { if config != oldValue { changed(oldValue) } } }
     @Published var showSettings = false
-    @Published var recording = false
+    /// Pendant la saisie d'un raccourci, l'ancien est retiré : sinon le retaper couperait le voile au lieu d'être lu.
+    @Published var recording = false {
+        didSet {
+            guard recording != oldValue else { return }
+            if recording { HotKey.suspend() } else { shortcutFailed = !HotKey.register(config.shortcut) }
+        }
+    }
     @Published var shortcutFailed = false
     @Published var trusted = false
     @Published var atLogin = false
@@ -43,7 +49,8 @@ final class Model: ObservableObject {
         if old.theme != config.theme { applyTheme() }
         if old.shortcut != config.shortcut { shortcutFailed = !HotKey.register(config.shortcut) }
         if old.language != config.language { AppDelegate.shared?.languageChanged() }
-        if old.enabled != config.enabled || old.language != config.language { Presence.shared.update() }
+        if old.enabled != config.enabled || old.language != config.language || old.split != config.split
+            || old.dark.intensity != config.dark.intensity || old.light.intensity != config.light.intensity { Presence.shared.update() }
         if old.textScale != config.textScale || old.zoom != config.zoom || old.legibleFont != config.legibleFont || old.language != config.language {
             DispatchQueue.main.async { AppDelegate.shared?.applySize() }
         }

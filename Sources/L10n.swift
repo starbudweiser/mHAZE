@@ -101,6 +101,9 @@ enum L {
         "icon.help": ["mHAZE : %d %%", "mHAZE: %d%%", "mHAZE: %d %%", "mHAZE: %d%%"],
         "about.version": ["Version %@ (%@)", "Version %@ (%@)", "Versión %@ (%@)", "Versione %@ (%@)"],
         "about.tagline": ["Assombrit tout, sauf la fenêtre où tu travailles.", "Dims everything except the window you are working in.", "Oscurece todo menos la ventana en la que trabajas.", "Scurisce tutto tranne la finestra in cui lavori."],
+        "about.license": ["Licence MIT. © 2026 Starbudweiser.", "MIT License. © 2026 Starbudweiser.", "Licencia MIT. © 2026 Starbudweiser.", "Licenza MIT. © 2026 Starbudweiser."],
+        "about.disclaimer": ["Fourni en l'état, sans garantie.", "Provided as is, without warranty.", "Se proporciona tal cual, sin garantía.", "Fornito così com'è, senza garanzia."],
+        "about.credit": ["Inspiré de HazeOver, sans lien avec son auteur.", "Inspired by HazeOver, not affiliated with its author.", "Inspirado en HazeOver, sin relación con su autor.", "Ispirato a HazeOver, senza legami con il suo autore."],
         "about.support": ["Soutenir le projet", "Support the project", "Apoyar el proyecto", "Sostieni il progetto"],
     ]
 }
