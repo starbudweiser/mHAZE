@@ -8,6 +8,7 @@ import ApplicationServices
 final class FocusWatcher {
     static let shared = FocusWatcher()
     private var veils: [UInt32: ScreenVeil] = [:]
+    let edges = EdgeVeils()
     private var timer: Timer?
     private var axObserver: AXObserver?
     private var axPid: pid_t = 0
@@ -57,7 +58,7 @@ final class FocusWatcher {
         timer = t
     }
 
-    func stop() { veils.values.forEach { $0.close() }; veils = [:]; started = false; schedule() }
+    func stop() { veils.values.forEach { $0.close() }; veils = [:]; edges.close(); started = false; schedule() }
 
     /// Un clic hors de toute fenêtre, dans la zone utile d'un écran, vise le bureau.
     private func clicked() {
@@ -89,7 +90,8 @@ final class FocusWatcher {
         observe(app, trusted)
         schedule()
         let screens = NSScreen.screens
-        syncVeils(screens)
+        let zones = edges.layout(screens, on: config.edges && config.enabled && !asleep, trusted: trusted)
+        syncVeils(screens, zones)
         let order = read()
         let onFinder = app?.bundleIdentifier == Self.finder
         // Une fenêtre du Finder ouverte ou passée devant depuis le clic : on quitte le bureau.
@@ -100,6 +102,7 @@ final class FocusWatcher {
                                      paused: paused, wholeApp: config.wholeApp, perScreen: config.perScreen))
         let style = Model.shared.style
         for (id, veil) in veils { veil.apply(plan[id] ?? .hidden, style: style, order: order) }
+        edges.apply(plan, style: style)
         Model.shared.noteFront(app, trusted: trusted)
     }
 
@@ -120,10 +123,13 @@ final class FocusWatcher {
         return order
     }
 
-    private func syncVeils(_ screens: [NSScreen]) {
+    private func syncVeils(_ screens: [NSScreen], _ zones: [UInt32: [EdgeZone]]) {
         let ids = Set(screens.map(\.displayID))
         for (id, v) in veils where !ids.contains(id) { v.close(); veils[id] = nil }
-        for s in screens { if let v = veils[s.displayID] { v.move(s.frame) } else { veils[s.displayID] = ScreenVeil(frame: s.frame) } }
+        for s in screens {
+            let r = EdgeZone.trimmed(s.frame, zones[s.displayID] ?? [])
+            if let v = veils[s.displayID] { v.move(r) } else { veils[s.displayID] = ScreenVeil(frame: r) }
+        }
     }
 
     /// Accessibilité accordée : l'appli active prévient quand sa fenêtre principale change.

@@ -93,6 +93,12 @@ struct MainPage: View {
             }
             Spacer(minLength: 10)
             HStack(spacing: 8) {
+                VStack(alignment: .leading, spacing: 0) { Text(L.t("edges.title")); Text(L.t("edges.sub")).font(ui(11.5)).foregroundStyle(C.textMuted) }.fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
+                Switch(label: L.t("edges.title"), on: m.config.edges) { m.config.edges.toggle() }
+            }
+            Spacer(minLength: 10)
+            HStack(spacing: 8) {
                 VStack(alignment: .leading, spacing: 0) {
                     Text(L.t("shortcut"))
                     if m.shortcutFailed { Text(L.t("shortcut.taken")).font(ui(11.5)).foregroundStyle(C.warning) }

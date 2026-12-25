@@ -17,10 +17,10 @@ enum WindowBlur {
 final class VeilPanel: NSPanel {
     /// Essais : le voile apparaît alors dans les captures d'écran.
     static let capturable = ProcessInfo.processInfo.environment["MHAZE_CAPTURABLE"] != nil
-    init(frame: NSRect) {
+    init(frame: NSRect, level wanted: Int = 0) {
         super.init(contentRect: frame, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
-        level = .normal
         isFloatingPanel = false
+        level = NSWindow.Level(wanted)      // après `isFloatingPanel`, qui remet le niveau ordinaire
         hidesOnDeactivate = false
         ignoresMouseEvents = true
         hasShadow = false
@@ -72,12 +72,13 @@ final class ScreenVeil {
     private var totalFrom = Look()              // effet cumulé des deux voiles au départ
     var ids: Set<Int> { [current.windowNumber, other.windowNumber] }
 
-    init(frame: NSRect) { current = VeilPanel(frame: frame); other = VeilPanel(frame: frame) }
+    init(frame: NSRect, level: Int = 0) { current = VeilPanel(frame: frame, level: level); other = VeilPanel(frame: frame, level: level) }
+    func round(_ r: CGFloat) { for p in [current, other] where p.contentView?.layer?.cornerRadius != r { p.contentView?.layer?.cornerRadius = r; p.contentView?.layer?.cornerCurve = .continuous } }
     func move(_ frame: NSRect) { for p in [current, other] where p.frame != frame { p.setFrame(frame, display: true) } }
     func close() { stop(); current.orderOut(nil); other.orderOut(nil); placement = .hidden }
 
-    /// `order` : fenêtres de l'avant vers l'arrière, voiles compris, pour ne ranger que si nécessaire.
-    func apply(_ next: Placement, style: VeilStyle, order: [Int]) {
+    /// `order` : fenêtres de l'avant vers l'arrière, voiles compris, pour ne ranger que si nécessaire. Absent : le niveau suffit.
+    func apply(_ next: Placement, style: VeilStyle, order: [Int]?) {
         current.tint = style.color; other.tint = style.color
         let look = Look(dim: style.alpha, blur: style.radius)
         guard next != .hidden, look != Look() else { placement = .hidden; fade(to: Look(), style.duration); return }
@@ -104,7 +105,8 @@ final class ScreenVeil {
         case .hidden: break
         }
     }
-    private func isPlaced(_ place: Placement, _ order: [Int]) -> Bool {
+    private func isPlaced(_ place: Placement, _ order: [Int]?) -> Bool {
+        guard let order else { return current.isVisible }
         guard current.isVisible, let mine = order.firstIndex(of: current.windowNumber) else { return false }
         switch place {
         case .below(let id): return mine > 0 && order[mine - 1] == id

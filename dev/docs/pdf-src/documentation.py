@@ -16,9 +16,12 @@ d.add(title(S, ("Choisir ce qui reste net", "Choosing what stays clear"))
   + cards([("La fenêtre active", "Une seule fenêtre reste nette.", "Active window", "Only one window stays clear."),
            ("Toute l'appli", "Les fenêtres de l'appli placées devant celles des autres restent nettes. Une fenêtre passée derrière une autre appli reste voilée.", "Whole app", "The app's windows that sit in front of other apps stay clear. A window that is behind another app stays dimmed."),
            ("Une par écran", "Chaque écran garde sa fenêtre du dessus.", "One per display", "Each display keeps its top window."),
-           ("Écran actif", "Les autres écrans sont entièrement voilés : on voit où l'on tape.", "Active display", "The other displays are fully dimmed, so you can see where you are typing.")])
+           ("Écran actif", "Les autres écrans sont entièrement voilés : on voit où l'on tape.", "Active display", "The other displays are fully dimmed, so you can see where you are typing.")]), S)
+d.add(title(S, ("Aller plus loin", "Going further"))
   + h3(("Flouter l'arrière-plan", "Blurring the background"))
   + text("Le curseur « Flou de l'arrière-plan » rend illisible ce qui se trouve derrière. Il est à zéro au départ et se combine avec l'intensité ; avec une intensité nulle, le fond est flou sans être assombri.", "The Background blur slider makes what is behind unreadable. It starts at zero and combines with the intensity; at zero intensity, the background is blurred without being dimmed.")
+  + h3(("Voiler la barre des menus et le Dock", "Dimming the menu bar and the Dock"))
+  + text("Activez « Barre des menus et Dock » dans la fenêtre. Chacun redevient net quand le pointeur passe dessus, et tout s'éclaire quand vous cliquez sur le bureau. Autorisez l'accessibilité pour que le voile suive le contour du Dock ; sinon il couvre toute la bande du bas de l'écran.", "Turn on Menu bar and Dock in the window. Each one clears while the pointer is over it, and everything clears when you click the desktop. Allow Accessibility so the veil follows the outline of the Dock; otherwise it covers the whole strip at the bottom of the display.")
   + h3(("Mettre en pause avec une appli", "Pausing with an app"))
   + text("Pour l'étalonnage, la vidéo ou une présentation, ajoutez l'appli à la liste de pause. Le plus rapide : clic droit sur l'icône pendant qu'elle est active, puis « Exclure ».", "For color grading, video or a presentation, add the app to the pause list. The quickest way is to right-click the icon while that app is active, then choose Exclude."), S)
 d.add(title(S, ("Questions courantes", "Common questions"))

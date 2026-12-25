@@ -34,6 +34,14 @@ Swift natif (AppKit pour le voile, SwiftUI pour la fenêtre), macOS 14 ou plus, 
 
 Fondu entre deux fenêtres (assombrissement cumulé constant), bureau, deux fenêtres d'une même appli, plein écran, Mission Control, Stage Manager, panneau, menu, raccourci, défilement, arrêt brutal, taille du texte et thème changés en direct. Sonde : `dev/tools/sonde.swift`.
 
+## Barre des menus et Dock
+
+`Edges.swift`, option coupée par défaut. Un `ScreenVeil` par zone, au-dessus de la barre (niveau 26) et du Dock (niveau 21), affiché sur les écrans où le voile principal l'est. Le voile principal s'arrête sous la barre pour ne pas assombrir le fond deux fois.
+
+- Contour du Dock : cadre lu par l'accessibilité, à 5 points du bord. Sans autorisation, toute la bande du bas est voilée et le voile principal s'arrête au-dessus.
+- Survol : écoute des mouvements du pointeur, active seulement avec l'option. Un menu ouvert depuis la zone la garde nette jusqu'à sa fermeture.
+- Barre ou Dock masqués automatiquement : pas de voile, ils n'apparaissent qu'au survol.
+
 ## Flou
 
 Fonction privée `SLSSetWindowBackgroundBlurRadius`, cherchée à l'exécution : si elle manque, le curseur disparaît. Avec flou, l'assombrissement est porté par l'aplat du panneau et non par l'opacité de la fenêtre, qui mêlerait image nette et image floue. Pendant un échange, les rayons des deux voiles se composent (√(a² + b²)) pour que le flou total reste constant.

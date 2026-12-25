@@ -25,6 +25,7 @@ d.add(title(S, ("Ce qui a été vérifié", "What has been tested"))
     (["Deux écrans, macOS 27.3", "Un voile par écran, focus inchangé"], ["Two displays, macOS 27.3", "One veil per display, focus unchanged"]),
     (["Bascule entre deux applis", "Fondu relevé pendant l'échange, assombrissement constant"], ["Switching between two apps", "Fade sampled during the switch, constant dimming"]),
     (["Bureau, plein écran, Mission Control", "Voile absent"], ["Desktop, full screen, Mission Control", "No veil"]),
+    (["Barre des menus et Dock voilés", "Nets au survol, menu ouvert compris, et au clic sur le bureau"], ["Menu bar and Dock dimmed", "Clear on hover, with a menu open too, and on a desktop click"]),
     (["Stage Manager", "Fenêtre active nette"], ["Stage Manager", "Active window clear"]),
     (["Arrêt brutal", "Aucun voile ne reste"], ["Forced stop", "No veil left behind"])])
   + note(("Pas encore vérifié : un écran branché ou débranché pendant l'utilisation, la veille puis le réveil.", "Not tested yet: plugging or unplugging a display while running, sleep and wake."))

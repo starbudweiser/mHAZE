@@ -79,7 +79,7 @@ final class Model: ObservableObject {
     func reset() {
         let d = Config()
         config[keyPath: edited] = edited == \.light ? d.light : d.dark
-        config.wholeApp = d.wholeApp; config.perScreen = d.perScreen
+        config.wholeApp = d.wholeApp; config.perScreen = d.perScreen; config.edges = d.edges
     }
     func zoom(_ step: Int) {
         config.zoom = InterfaceZoom.next(from: shownZoom, step: step, in: InterfaceZoom.available(in: Sizes.area, base: Sizes.base))

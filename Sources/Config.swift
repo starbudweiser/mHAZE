@@ -42,6 +42,7 @@ struct Config: Codable, Equatable {
     var light = VeilStyle(intensity: 25, duration: 0.3, color: "#5a5a60")
     var wholeApp = false
     var perScreen = true
+    var edges = false                   // voiler aussi la barre des menus et le Dock
     var pausedApps: [PausedApp] = Config.suggested
     var shortcut = Shortcut()
     var theme = ThemeChoice.auto
@@ -58,7 +59,7 @@ struct Config: Codable, Equatable {
         func get<T: Decodable>(_ k: CodingKeys, _ d: T) -> T { (try? c.decodeIfPresent(T.self, forKey: k)) ?? d }
         let d = Config()
         enabled = get(.enabled, d.enabled); split = get(.split, d.split); dark = get(.dark, d.dark); light = get(.light, d.light)
-        wholeApp = get(.wholeApp, d.wholeApp); perScreen = get(.perScreen, d.perScreen); pausedApps = get(.pausedApps, d.pausedApps)
+        wholeApp = get(.wholeApp, d.wholeApp); perScreen = get(.perScreen, d.perScreen); edges = get(.edges, d.edges); pausedApps = get(.pausedApps, d.pausedApps)
         shortcut = get(.shortcut, d.shortcut); theme = get(.theme, d.theme); language = get(.language, d.language)
         legibleFont = get(.legibleFont, d.legibleFont); textScale = get(.textScale, d.textScale); zoom = get(.zoom, d.zoom)
         autoUpdate = get(.autoUpdate, d.autoUpdate); setupDone = get(.setupDone, d.setupDone)

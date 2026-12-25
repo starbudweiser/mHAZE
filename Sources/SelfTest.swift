@@ -41,6 +41,15 @@ enum SelfTest {
         check("réglages sans flou (version précédente)", c?.dark.blur == 0 && c?.dark.color == "#1b2a41")
         check("réglages hors limites", odd?.textScale == 1 && odd?.zoom == 1 && odd?.dark == VeilStyle(intensity: 100, duration: 0, color: "#000000"))
         check("réglages aller-retour", (try? JSONDecoder().decode(Config.self, from: JSONEncoder().encode(Config()))) == Config())
+        let scr = CGRect(x: 0, y: 0, width: 3440, height: 1440), vis = CGRect(x: 0, y: 83, width: 3440, height: 1326), row = CGRect(x: 600, y: 10, width: 2240, height: 77)
+        let z = EdgeZone.zones(screen: scr, visible: vis, icons: row)
+        check("barre et Dock : zones", z.map(\.frame) == [CGRect(x: 0, y: 1409, width: 3440, height: 31), CGRect(x: 600, y: 5, width: 2240, height: 78)])
+        check("voile principal sous la barre", EdgeZone.trimmed(scr, z) == CGRect(x: 0, y: 0, width: 3440, height: 1409))
+        let band = EdgeZone.zones(screen: scr, visible: vis, icons: nil)
+        check("Dock sans accessibilité : bande entière", band.last?.frame == CGRect(x: 0, y: 0, width: 3440, height: 83) && EdgeZone.trimmed(scr, band) == vis)
+        let side = CGRect(x: 70, y: 0, width: 3370, height: 1409), sz = EdgeZone.zones(screen: scr, visible: side, icons: nil)
+        check("Dock à gauche", sz.last?.frame == CGRect(x: 0, y: 0, width: 70, height: 1409) && EdgeZone.trimmed(scr, sz) == side)
+        check("barre et Dock masqués", EdgeZone.zones(screen: scr, visible: scr, icons: row).isEmpty)
         check("textes complets : \(L.problems())", L.problems().isEmpty)
         // Aucun texte à une ligne plus large que sa place, dans les 4 langues et aux 4 tailles.
         let m = Model.shared; m.preview = true; m.config.split = true

@@ -28,6 +28,8 @@ enum L {
         "done": ["Terminé", "Done", "Listo", "Fine"],
         "veil.title": ["Voile", "Veil", "Velo", "Velo"],
         "veil.intensity": ["Intensité", "Intensity", "Intensidad", "Intensità"],
+        "edges.title": ["Barre des menus et Dock", "Menu bar and Dock", "Barra de menús y Dock", "Barra dei menu e Dock"],
+        "edges.sub": ["Voilés aussi, nets au survol", "Dimmed too, clear on hover", "También atenuados, nítidos al pasar el puntero", "Velati anch'essi, nitidi al passaggio del puntatore"],
         "veil.blur": ["Flou de l'arrière-plan", "Background blur", "Desenfoque del fondo", "Sfocatura dello sfondo"],
         "veil.none": ["Aucun", "None", "Ninguno", "Nessuna"],
         "veil.duration": ["Durée du fondu", "Fade duration", "Duración del fundido", "Durata dissolvenza"],
