@@ -17,10 +17,10 @@ enum WindowBlur {
 final class VeilPanel: NSPanel {
     /// Essais : le voile apparaît alors dans les captures d'écran.
     static let capturable = ProcessInfo.processInfo.environment["MHAZE_CAPTURABLE"] != nil
-    init(frame: NSRect, level wanted: Int = 0) {
+    init(frame: NSRect) {
         super.init(contentRect: frame, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
         isFloatingPanel = false
-        level = NSWindow.Level(wanted)      // après `isFloatingPanel`, qui remet le niveau ordinaire
+        level = .normal
         hidesOnDeactivate = false
         ignoresMouseEvents = true
         hasShadow = false
@@ -37,6 +37,20 @@ final class VeilPanel: NSPanel {
     }
     var tint = "" {
         didSet { if tint != oldValue { quietly { contentView?.layer?.backgroundColor = NSColor(hex: tint).cgColor } } }
+    }
+    /// Bas du voile en dégradé, sur cette hauteur : le flou s'y éteint sans ligne de coupe.
+    func feather(_ h: CGFloat) {
+        guard let layer = contentView?.layer else { return }
+        let size = frame.size
+        quietly {
+            guard h > 0, size.height > h else { layer.mask = nil; return }
+            let g = (layer.mask as? CAGradientLayer) ?? CAGradientLayer()
+            g.frame = CGRect(origin: .zero, size: size)
+            g.startPoint = CGPoint(x: 0.5, y: 0); g.endPoint = CGPoint(x: 0.5, y: 1)
+            g.colors = [NSColor.black.withAlphaComponent(0).cgColor, NSColor.black.cgColor]
+            g.locations = [0, NSNumber(value: Double(h / size.height))]
+            layer.mask = g
+        }
     }
     private(set) var dim = 0.0, blur = 0.0
     private var radius = 0
@@ -72,9 +86,9 @@ final class ScreenVeil {
     private var totalFrom = Look()              // effet cumulé des deux voiles au départ
     var ids: Set<Int> { [current.windowNumber, other.windowNumber] }
 
-    init(frame: NSRect, level: Int = 0) { current = VeilPanel(frame: frame, level: level); other = VeilPanel(frame: frame, level: level) }
-    func round(_ r: CGFloat) { for p in [current, other] where p.contentView?.layer?.cornerRadius != r { p.contentView?.layer?.cornerRadius = r; p.contentView?.layer?.cornerCurve = .continuous } }
+    init(frame: NSRect) { current = VeilPanel(frame: frame); other = VeilPanel(frame: frame) }
     func move(_ frame: NSRect) { for p in [current, other] where p.frame != frame { p.setFrame(frame, display: true) } }
+    func feather(_ h: CGFloat) { current.feather(h); other.feather(h) }
     func close() { stop(); current.orderOut(nil); other.orderOut(nil); placement = .hidden }
 
     /// `order` : fenêtres de l'avant vers l'arrière, voiles compris, pour ne ranger que si nécessaire. Absent : le niveau suffit.
@@ -102,6 +116,7 @@ final class ScreenVeil {
         switch place {
         case .below(let id): p.order(.below, relativeTo: id)
         case .top: p.orderFrontRegardless()
+        case .level(let n): p.level = NSWindow.Level(n); p.orderFrontRegardless()
         case .hidden: break
         }
     }
@@ -111,7 +126,7 @@ final class ScreenVeil {
         switch place {
         case .below(let id): return mine > 0 && order[mine - 1] == id
         case .top: return mine == 0 || order[..<mine].allSatisfy { NSApp.window(withWindowNumber: $0) is VeilPanel }
-        case .hidden: return true
+        case .hidden, .level: return true
         }
     }
 

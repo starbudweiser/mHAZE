@@ -8,6 +8,7 @@ enum Placement: Equatable {
     case hidden
     case below(Int)     // juste sous cette fenêtre
     case top            // par-dessus toutes les fenêtres de l'écran
+    case level(Int)     // bandes de la barre des menus et du Dock : niveau de macOS
 }
 
 enum Engine {
@@ -53,6 +54,15 @@ enum Engine {
             } else if !i.perScreen { out[d.id] = .top }
         }
         return out
+    }
+
+    /// Fenêtres que la marge du flou ne doit pas couper : les nettes, devant le voile, ou `all` quand le fond est moins flou que les bandes.
+    static func sharp(_ plan: [UInt32: Placement], _ windows: [Win], all: Bool = false) -> [UInt32: [CGRect]] {
+        plan.compactMapValues { p in
+            if all, p != .hidden { return windows.map(\.frame) }
+            guard case .below(let id) = p, let i = windows.firstIndex(where: { $0.id == id }) else { return nil }
+            return windows[...i].map(\.frame)
+        }
     }
 
     private static func spills(_ w: CGRect, on d: CGRect) -> Bool {

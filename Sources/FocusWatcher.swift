@@ -90,8 +90,6 @@ final class FocusWatcher {
         observe(app, trusted)
         schedule()
         let screens = NSScreen.screens
-        let zones = edges.layout(screens, on: config.edges && config.enabled && !asleep, trusted: trusted)
-        syncVeils(screens, zones)
         let order = read()
         let onFinder = app?.bundleIdentifier == Self.finder
         // Une fenêtre du Finder ouverte ou passée devant depuis le clic : on quitte le bureau.
@@ -100,9 +98,13 @@ final class FocusWatcher {
         let plan = Engine.plan(.init(windows: windows, displays: screens.map { Display(id: $0.displayID, frame: CGDisplayBounds($0.displayID)) },
                                      front: app?.processIdentifier ?? 0, frontIsFinder: onFinder, desktop: desktop,
                                      paused: paused, wholeApp: config.wholeApp, perScreen: config.perScreen))
-        let style = Model.shared.style
+        let style = Model.shared.style, top = screens.first?.frame.maxY ?? 0
+        // Le flou se voit jusqu'à deux fois et demie son rayon.
+        let zones = edges.layout(screens, on: config.edges && config.enabled && !asleep, spread: CGFloat(style.blurred(config.edgesBlur).radius * 2.5),
+                                 sharp: Engine.sharp(plan, windows, all: config.edgesBlur > style.blur).mapValues { $0.map { CGRect(x: $0.minX, y: top - $0.maxY, width: $0.width, height: $0.height) } })
+        syncVeils(screens, zones)
         for (id, veil) in veils { veil.apply(plan[id] ?? .hidden, style: style, order: order) }
-        edges.apply(plan, style: style)
+        edges.apply(plan)
         Model.shared.noteFront(app, trusted: trusted)
     }
 

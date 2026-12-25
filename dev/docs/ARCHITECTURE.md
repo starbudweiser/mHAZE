@@ -36,11 +36,14 @@ Fondu entre deux fenêtres (assombrissement cumulé constant), bureau, deux fen�
 
 ## Barre des menus et Dock
 
-`Edges.swift`, option coupée par défaut. Un `ScreenVeil` par zone, au-dessus de la barre (niveau 26) et du Dock (niveau 21), affiché sur les écrans où le voile principal l'est. Le voile principal s'arrête sous la barre pour ne pas assombrir le fond deux fois.
+`Edges.swift`, option coupée par défaut. Une bande par élément, d'un bord à l'autre de l'écran, sur les écrans où le voile principal est affiché. Elle ne dépend que de la zone utile de l'écran (`visibleFrame`), donc pas de la forme du Dock : une appli ouverte, une autre taille ou un autre côté ne demandent aucun calcul de contour, ni l'accessibilité.
 
-- Contour du Dock : cadre lu par l'accessibilité, à 5 points du bord. Sans autorisation, toute la bande du bas est voilée et le voile principal s'arrête au-dessus.
-- Survol : écoute des mouvements du pointeur, active seulement avec l'option. Un menu ouvert depuis la zone la garde nette jusqu'à sa fermeture.
-- Barre ou Dock masqués automatiquement : pas de voile, ils n'apparaissent qu'au survol.
+- Dock : la bande est au niveau 21, au-dessus de lui. Au survol, elle passe au niveau 19, dessous : le Dock est net et le fond reste voilé. Le voile principal s'arrête à la bande, pour ne pas assombrir le fond deux fois.
+- Barre des menus : la bande est au niveau 26, par-dessus le voile principal, et finit en dégradé. Au survol, elle s'efface.
+- Marge du flou : un flou coupé net au bord se voit. La bande dépasse donc de 2,5 fois le rayon, sans toucher une fenêtre nette (ni aucune fenêtre quand le fond est moins flou que la bande), et de 12 points au plus sous la barre des menus, pour ne pas couper les icônes du bureau.
+- Survol : écoute des mouvements du pointeur, active seulement avec l'option. Un menu ouvert depuis la bande la garde levée jusqu'à sa fermeture.
+- Flou : `edgesBlur`, indépendant de celui de l'arrière-plan. Un fichier de la 1.1.0, sans ce champ, reprend le flou de l'arrière-plan.
+- Barre ou Dock masqués automatiquement : pas de bande, ils n'apparaissent qu'au survol.
 
 ## Flou
 
