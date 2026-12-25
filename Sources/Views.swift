@@ -98,8 +98,11 @@ struct MainPage: View {
                 Switch(label: L.t("edges.title"), on: m.config.edges) { m.config.edges.toggle() }
             }
             if WindowBlur.available {
-                SliderRow(label: L.t("edges.blur"), value: m.config.edgesBlur, range: 0...100, step: 1, shown: m.config.edgesBlur == 0 ? L.t("veil.none") : "\(Int(m.config.edgesBlur)) %") { m.config.edgesBlur = $0 }
-                    .padding(.top, 8).disabled(!m.config.edges).compositingGroup().opacity(m.config.edges ? 1 : 0.4)
+                HStack(spacing: 8) {
+                    Text(L.t("edges.blur")).fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 0)
+                    Switch(label: L.t("edges.blur"), on: m.config.edgesBlurred) { m.config.edgesBlurred.toggle() }
+                }.padding(.top, 10).disabled(!m.config.edges).compositingGroup().opacity(m.config.edges ? 1 : 0.4)
             }
             Spacer(minLength: 10)
             HStack(spacing: 8) {

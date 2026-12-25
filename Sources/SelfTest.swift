@@ -40,23 +40,23 @@ enum SelfTest {
         let odd = try? JSONDecoder().decode(Config.self, from: Data(##"{"textScale":9,"zoom":-3,"dark":{"intensity":900,"duration":-2,"color":"rouge"}}"##.utf8))
         check("réglages sans flou (version précédente)", c?.dark.blur == 0 && c?.dark.color == "#1b2a41")
         check("réglages hors limites", odd?.textScale == 1 && odd?.zoom == 1 && odd?.dark == VeilStyle(intensity: 100, duration: 0, color: "#000000"))
-        func edges(_ s: String) -> Double? { (try? JSONDecoder().decode(Config.self, from: Data(s.utf8)))?.edgesBlur }
-        check("flou de la barre et du Dock", edges(##"{"edges":true,"dark":{"blur":15}}"##) == 15 && edges(##"{"edges":true,"edgesBlur":0,"dark":{"blur":15}}"##) == 0
-            && edges(##"{"edges":false,"dark":{"blur":15}}"##) == 0 && edges(##"{"edgesBlur":400}"##) == 100)
+        func edges(_ s: String) -> Bool? { (try? JSONDecoder().decode(Config.self, from: Data(s.utf8)))?.edgesBlurred }
+        check("flou de la barre et du Dock", edges(##"{"edges":true,"edgesBlur":15}"##) == true && edges(##"{"edges":true,"edgesBlur":0}"##) == false
+            && edges(##"{"edges":true}"##) == true && edges(##"{"edgesBlur":0}"##) == true && edges(##"{"edges":true,"edgesBlurred":false}"##) == false)
         check("réglages aller-retour", (try? JSONDecoder().decode(Config.self, from: JSONEncoder().encode(Config()))) == Config())
         let scr = CGRect(x: 0, y: 0, width: 3440, height: 1440), vis = CGRect(x: 0, y: 83, width: 3440, height: 1326)
         let z = EdgeZone.zones(screen: scr, visible: vis)
-        check("barre et Dock : bandes", z.map(\.frame) == [CGRect(x: 0, y: 1409, width: 3440, height: 31), CGRect(x: 0, y: 0, width: 3440, height: 83)] && EdgeZone.trimmed(scr, z) == CGRect(x: 0, y: 83, width: 3440, height: 1357))
+        check("barre et Dock : bandes", z.map(\.frame) == [CGRect(x: 0, y: 1409, width: 3440, height: 31), CGRect(x: 0, y: 0, width: 3440, height: 83)] && EdgeZone.trimmed(scr, z) == CGRect(x: 0, y: 83, width: 3440, height: 1326))
         let near = EdgeZone.zones(screen: scr, visible: vis, spread: 40, sharp: [CGRect(x: 300, y: 98, width: 800, height: 1311)])
         check("marge du flou, sans toucher la fenêtre nette", near.map(\.frame) == [CGRect(x: 0, y: 1409, width: 3440, height: 31), CGRect(x: 0, y: 0, width: 3440, height: 98)]
-            && EdgeZone.trimmed(scr, near) == CGRect(x: 0, y: 98, width: 3440, height: 1342) && near[1].hover.maxY == 84)
+            && EdgeZone.trimmed(scr, near) == CGRect(x: 0, y: 98, width: 3440, height: 1311) && near[1].hover.maxY == 84)
         for (name, v) in [("gauche", CGRect(x: 70, y: 0, width: 3370, height: 1409)), ("droite", CGRect(x: 0, y: 0, width: 3370, height: 1409))] {
-            let z = EdgeZone.zones(screen: scr, visible: v, spread: 20), t = EdgeZone.trimmed(scr, z), all = [z[1].frame, t]
+            let z = EdgeZone.zones(screen: scr, visible: v, spread: 20), t = EdgeZone.trimmed(scr, z), all = z.map(\.frame) + [t]
             check("Dock à \(name)", z.count == 2 && all.reduce(0) { $0 + $1.width * $1.height } == scr.width * scr.height)
         }
         check("barre et Dock masqués", EdgeZone.zones(screen: scr, visible: scr).isEmpty)
-        check("fenêtres nettes", Engine.sharp([1: .below(11), 2: .top], ws) == [1: [ws[0].frame, ws[1].frame]] && Engine.sharp([1: .below(10), 2: .hidden], ws, all: true) == [1: ws.map(\.frame)])
-        check("marge courte sous la barre", EdgeZone.zones(screen: scr, visible: vis, spread: 40)[0].frame.height == 43)
+        check("fenêtres nettes", Engine.sharp([1: .below(11), 2: .top], ws) == [1: [ws[0].frame, ws[1].frame]])
+        check("aucune marge sous la barre", EdgeZone.zones(screen: scr, visible: vis, spread: 40)[0].frame.height == 31)
         check("textes complets : \(L.problems())", L.problems().isEmpty)
         // Aucun texte à une ligne plus large que sa place, dans les 4 langues et aux 4 tailles.
         let m = Model.shared; m.preview = true; m.config.split = true

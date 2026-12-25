@@ -5,12 +5,12 @@ d.toc()
 S = ("La fenêtre", "The window")
 d.opener(1, S, ("Tous les réglages du voile tiennent sur une page. Chaque changement se voit aussitôt.", "All veil settings fit on one page. Every change shows at once."), "ch-fenetre.jpg", ("Chapitre 1", "Chapter 1"))
 d.add(title(S, ("Atténuation", "Dimming"))
-  + shot_marked("main", [(68, 4.4), (19, 28), (75, 23), (81, 55.6), (34, 76), (28, 93)], [
+  + shot_marked("main", [(68, 4.5), (19, 29), (75, 24), (81, 58), (34, 79.6), (28, 93)], [
     ("Active le voile ou le met en pause.", "Turns the veil on or pauses it."),
     ("Intensité, flou, durée du fondu et couleur.", "Intensity, blur, fade duration and color."),
     ("Fenêtres et écrans qui restent nets.", "Windows and displays that stay clear."),
     ("Applis avec lesquelles le voile disparaît.", "Apps that make the veil go away."),
-    ("Barre des menus et Dock voilés, avec leur propre flou.", "Menu bar and Dock dimmed, with their own blur."),
+    ("Barre des menus et Dock voilés, floutés ou non.", "Menu bar and Dock dimmed, blurred or not."),
     ("Raccourci : cliquer pour en choisir un autre.", "Shortcut: click to choose another one.")]), S)
 d.add(title(S, ("Un voile clair, un voile sombre", "A light veil and a dark veil"))
   + shot("split", ("Avec les réglages séparés, le choix Clair ou Sombre indique quel voile vous réglez.", "With separate settings, the Light or Dark choice shows which veil you are editing."), width="112mm")

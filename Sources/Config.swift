@@ -9,7 +9,7 @@ struct VeilStyle: Codable, Equatable {
     var alpha: Double { intensity / 100 }
     /// Rayon du flou à l'écran.
     var radius: Double { WindowBlur.available ? blur * 0.4 : 0 }
-    func blurred(_ v: Double) -> VeilStyle { var s = self; s.blur = v; return s }
+    var sharp: VeilStyle { var s = self; s.blur = 0; return s }
 
     init(intensity: Double = 45, duration: Double = 0.3, color: String = "#000000", blur: Double = 0) {
         self.intensity = intensity; self.duration = duration; self.color = color; self.blur = blur
@@ -44,7 +44,7 @@ struct Config: Codable, Equatable {
     var wholeApp = false
     var perScreen = true
     var edges = false                   // voiler aussi la barre des menus et le Dock
-    var edgesBlur = 0.0                 // leur flou, 0 à 100, indépendant de celui de l'arrière-plan
+    var edgesBlurred = true             // les flouter autant que l'arrière-plan
     var pausedApps: [PausedApp] = Config.suggested
     var shortcut = Shortcut()
     var theme = ThemeChoice.auto
@@ -55,6 +55,7 @@ struct Config: Codable, Equatable {
     var autoUpdate = true
     var setupDone = false
 
+    private enum Old: String, CodingKey { case edgesBlur }
     init() {}
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -67,9 +68,9 @@ struct Config: Codable, Equatable {
         autoUpdate = get(.autoUpdate, d.autoUpdate); setupDone = get(.setupDone, d.setupDone)
         // Fichier modifié à la main ou abîmé : les valeurs hors limites sont ramenées dans leur plage.
         dark = dark.checked(d.dark); light = light.checked(d.light)
-        // Version 1.1.0 : la barre et le Dock prenaient le flou de l'arrière-plan.
-        edgesBlur = get(.edgesBlur, edges ? dark.blur : d.edgesBlur)
-        edgesBlur = edgesBlur.isFinite ? min(100, max(0, edgesBlur)) : d.edgesBlur
+        // Version 1.2.0 : un flou chiffré à part, `edgesBlur` ; 0 voulait dire « net ».
+        let old = try? decoder.container(keyedBy: Old.self).decodeIfPresent(Double.self, forKey: .edgesBlur)
+        edgesBlurred = get(.edgesBlurred, edges ? old != 0 : d.edgesBlurred)
         if !Config.textScales.contains(textScale) { textScale = 1 }
         if !zoom.isFinite || !(0.9...1.5).contains(zoom) { zoom = 1 }
     }

@@ -100,8 +100,8 @@ final class FocusWatcher {
                                      paused: paused, wholeApp: config.wholeApp, perScreen: config.perScreen))
         let style = Model.shared.style, top = screens.first?.frame.maxY ?? 0
         // Le flou se voit jusqu'à deux fois et demie son rayon.
-        let zones = edges.layout(screens, on: config.edges && config.enabled && !asleep, spread: CGFloat(style.blurred(config.edgesBlur).radius * 2.5),
-                                 sharp: Engine.sharp(plan, windows, all: config.edgesBlur > style.blur).mapValues { $0.map { CGRect(x: $0.minX, y: top - $0.maxY, width: $0.width, height: $0.height) } })
+        let zones = edges.layout(screens, on: config.edges && config.enabled && !asleep, spread: config.edgesBlurred ? CGFloat(style.radius * 2.5) : 0,
+                                 sharp: Engine.sharp(plan, windows).mapValues { $0.map { CGRect(x: $0.minX, y: top - $0.maxY, width: $0.width, height: $0.height) } })
         syncVeils(screens, zones)
         for (id, veil) in veils { veil.apply(plan[id] ?? .hidden, style: style, order: order) }
         edges.apply(plan)

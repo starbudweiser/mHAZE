@@ -20,10 +20,10 @@ struct EdgeZone: Equatable {
             let gaps = sharp.filter { $0.intersects(v) }.map { w -> CGFloat in
                 switch side { case .top: r.minY - w.maxY; case .bottom: w.minY - r.maxY; case .left: w.minX - r.maxX; case .right: r.minX - w.maxX }
             }
-            // Sous la barre des menus, 12 points au plus : les icônes du bureau commencent juste après.
-            let m = max(0, min(kind == .menu ? min(spread, 12) : spread, gaps.min() ?? spread)).rounded(.down)
+            // Aucune marge sous la barre des menus : les icônes du bureau commencent juste après.
+            let m = kind == .menu ? 0 : max(0, min(spread, gaps.min() ?? spread)).rounded(.down)
             switch side {
-            case .top: wide.origin.y -= m; wide.size.height += m
+            case .top: break
             case .bottom: wide.size.height += m
             case .left: wide.size.width += m
             case .right: wide.origin.x -= m; wide.size.width += m
@@ -34,17 +34,14 @@ struct EdgeZone: Equatable {
         if v.minY - s.minY >= 10 { add(.dock, .bottom, CGRect(x: s.minX, y: s.minY, width: s.width, height: v.minY - s.minY)) }
         else if v.minX - s.minX >= 10 { add(.dock, .left, CGRect(x: s.minX, y: s.minY, width: v.minX - s.minX, height: v.maxY - s.minY)) }
         else if s.maxX - v.maxX >= 10 { add(.dock, .right, CGRect(x: v.maxX, y: s.minY, width: s.maxX - v.maxX, height: v.maxY - s.minY)) }
-        // Dock sur un côté : sa bande va jusqu'en haut, sous celle de la barre.
-        if out.count == 2, out[1].side != .bottom { out[1].frame.size.height = s.height }
         return out
     }
-    /// Le voile principal laisse la place à la bande du Dock, pour ne pas assombrir deux fois le fond autour de lui. Il passe sous
-    /// celle de la barre des menus : les icônes du bureau, juste dessous, ne sont pas coupées.
+    /// Le voile principal laisse la place aux bandes : superposés, ils assombriraient et flouteraient deux fois le fond.
     static func trimmed(_ screen: CGRect, _ zones: [EdgeZone]) -> CGRect {
         var r = screen
         for z in zones {
             switch z.side {
-            case .top: break
+            case .top: r.size.height = z.frame.minY - r.minY
             case .bottom: r.size.height = r.maxY - z.frame.maxY; r.origin.y = z.frame.maxY
             case .left: r.size.width = r.maxX - z.frame.maxX; r.origin.x = z.frame.maxX
             case .right: r.size.width = z.frame.minX - r.minX
@@ -77,7 +74,6 @@ final class EdgeVeils {
         for (k, v) in veils where now[k] == nil { v.close(); veils[k] = nil }
         for (k, z) in now {
             if let v = veils[k] { v.move(z.frame) } else { veils[k] = ScreenVeil(frame: z.frame) }
-            if k.kind == .menu { veils[k]?.feather(z.frame.height - z.hover.height + 2) }
         }
         zones = now
         return out
@@ -94,14 +90,14 @@ final class EdgeVeils {
 
     /// Barre des menus : niveau 24, icônes 25. Dock : niveau 20.
     private func show() {
-        let base = Model.shared.style, over = base.blurred(Model.shared.config.edgesBlur)
+        let base = Model.shared.style, over = Model.shared.config.edgesBlurred ? base : base.sharp
         for (k, v) in veils {
             var s = k == lit ? base : over
             s.duration = min(base.duration, k == lit ? 0.12 : 0.5)
             let on = wanted.contains(k)
-            // Au survol, la bande du Dock passe dessous ; sous la barre des menus, le voile principal est déjà là.
-            if k.kind == .menu { v.apply(on && k != lit ? .level(26) : .hidden, style: s, order: nil) }
-            else { v.apply(on ? .level(k == lit ? 19 : 21) : .hidden, style: s, order: nil) }
+            // Au survol, la bande passe sous l'élément : lui seul redevient net, le fond garde son voile.
+            let level = k.kind == .menu ? (k == lit ? 23 : 26) : (k == lit ? 19 : 21)
+            v.apply(on ? .level(level) : .hidden, style: s, order: nil)
         }
     }
 

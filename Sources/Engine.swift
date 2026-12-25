@@ -56,10 +56,9 @@ enum Engine {
         return out
     }
 
-    /// Fenêtres que la marge du flou ne doit pas couper : les nettes, devant le voile, ou `all` quand le fond est moins flou que les bandes.
-    static func sharp(_ plan: [UInt32: Placement], _ windows: [Win], all: Bool = false) -> [UInt32: [CGRect]] {
+    /// Fenêtres que la marge du flou ne doit pas couper : les nettes, devant le voile.
+    static func sharp(_ plan: [UInt32: Placement], _ windows: [Win]) -> [UInt32: [CGRect]] {
         plan.compactMapValues { p in
-            if all, p != .hidden { return windows.map(\.frame) }
             guard case .below(let id) = p, let i = windows.firstIndex(where: { $0.id == id }) else { return nil }
             return windows[...i].map(\.frame)
         }

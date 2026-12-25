@@ -30,7 +30,7 @@ enum L {
         "veil.intensity": ["Intensité", "Intensity", "Intensidad", "Intensità"],
         "edges.title": ["Barre des menus et Dock", "Menu bar and Dock", "Barra de menús y Dock", "Barra dei menu e Dock"],
         "edges.sub": ["Voilés aussi, nets au survol", "Dimmed too, clear on hover", "También atenuados, nítidos al pasar el puntero", "Velati anch'essi, nitidi al passaggio del puntatore"],
-        "edges.blur": ["Flou de la barre et du Dock", "Menu bar and Dock blur", "Desenfoque de la barra y el Dock", "Sfocatura di barra e Dock"],
+        "edges.blur": ["Les flouter comme l'arrière-plan", "Blur them like the background", "Desenfocarlos como el fondo", "Sfocali come lo sfondo"],
         "veil.blur": ["Flou de l'arrière-plan", "Background blur", "Desenfoque del fondo", "Sfocatura dello sfondo"],
         "veil.none": ["Aucun", "None", "Ninguno", "Nessuna"],
         "veil.duration": ["Durée du fondu", "Fade duration", "Duración del fundido", "Durata dissolvenza"],

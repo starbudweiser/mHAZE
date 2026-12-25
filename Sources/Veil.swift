@@ -38,20 +38,6 @@ final class VeilPanel: NSPanel {
     var tint = "" {
         didSet { if tint != oldValue { quietly { contentView?.layer?.backgroundColor = NSColor(hex: tint).cgColor } } }
     }
-    /// Bas du voile en dégradé, sur cette hauteur : le flou s'y éteint sans ligne de coupe.
-    func feather(_ h: CGFloat) {
-        guard let layer = contentView?.layer else { return }
-        let size = frame.size
-        quietly {
-            guard h > 0, size.height > h else { layer.mask = nil; return }
-            let g = (layer.mask as? CAGradientLayer) ?? CAGradientLayer()
-            g.frame = CGRect(origin: .zero, size: size)
-            g.startPoint = CGPoint(x: 0.5, y: 0); g.endPoint = CGPoint(x: 0.5, y: 1)
-            g.colors = [NSColor.black.withAlphaComponent(0).cgColor, NSColor.black.cgColor]
-            g.locations = [0, NSNumber(value: Double(h / size.height))]
-            layer.mask = g
-        }
-    }
     private(set) var dim = 0.0, blur = 0.0
     private var radius = 0
     var isClear: Bool { dim < 0.004 && blur < 0.5 }
@@ -88,7 +74,6 @@ final class ScreenVeil {
 
     init(frame: NSRect) { current = VeilPanel(frame: frame); other = VeilPanel(frame: frame) }
     func move(_ frame: NSRect) { for p in [current, other] where p.frame != frame { p.setFrame(frame, display: true) } }
-    func feather(_ h: CGFloat) { current.feather(h); other.feather(h) }
     func close() { stop(); current.orderOut(nil); other.orderOut(nil); placement = .hidden }
 
     /// `order` : fenêtres de l'avant vers l'arrière, voiles compris, pour ne ranger que si nécessaire. Absent : le niveau suffit.

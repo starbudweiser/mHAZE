@@ -38,11 +38,11 @@ Fondu entre deux fenêtres (assombrissement cumulé constant), bureau, deux fen�
 
 `Edges.swift`, option coupée par défaut. Une bande par élément, d'un bord à l'autre de l'écran, sur les écrans où le voile principal est affiché. Elle ne dépend que de la zone utile de l'écran (`visibleFrame`), donc pas de la forme du Dock : une appli ouverte, une autre taille ou un autre côté ne demandent aucun calcul de contour, ni l'accessibilité.
 
-- Dock : la bande est au niveau 21, au-dessus de lui. Au survol, elle passe au niveau 19, dessous : le Dock est net et le fond reste voilé. Le voile principal s'arrête à la bande, pour ne pas assombrir le fond deux fois.
-- Barre des menus : la bande est au niveau 26, par-dessus le voile principal, et finit en dégradé. Au survol, elle s'efface.
-- Marge du flou : un flou coupé net au bord se voit. La bande dépasse donc de 2,5 fois le rayon, sans toucher une fenêtre nette (ni aucune fenêtre quand le fond est moins flou que la bande), et de 12 points au plus sous la barre des menus, pour ne pas couper les icônes du bureau.
+- Niveaux : 26 pour la barre des menus, 21 pour le Dock, donc au-dessus d'eux. Au survol, la bande passe dessous (23 et 19) : l'élément est net et le fond reste voilé.
+- Aucun recouvrement : le voile principal s'arrête aux bandes. Superposés, les deux assombriraient et flouteraient deux fois le fond.
+- Marge du flou : au-dessus du Dock, la bande dépasse de 2,5 fois le rayon, sans toucher une fenêtre nette. Aucune marge sous la barre des menus, pour ne pas couper les icônes du bureau.
 - Survol : écoute des mouvements du pointeur, active seulement avec l'option. Un menu ouvert depuis la bande la garde levée jusqu'à sa fermeture.
-- Flou : `edgesBlur`, indépendant de celui de l'arrière-plan. Un fichier de la 1.1.0, sans ce champ, reprend le flou de l'arrière-plan.
+- Flou : `edgesBlurred`, oui ou non. Le niveau est toujours celui de l'arrière-plan : deux niveaux différents montrent la limite de la bande. Un fichier de la 1.2.0 avec `edgesBlur` à 0 donne « non ».
 - Barre ou Dock masqués automatiquement : pas de bande, ils n'apparaissent qu'au survol.
 
 ## Flou

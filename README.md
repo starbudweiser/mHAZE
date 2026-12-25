@@ -13,7 +13,7 @@
 ## Features
 
 - Intensity from 0 to 100 %, optional background blur, fade from 0 to 5 seconds, five veil colors. You can keep one veil for light mode and another for dark mode.
-- Optional: dim the menu bar and the Dock too. Each one clears when the pointer is over it, and both clear when you click the desktop. They have their own blur setting.
+- Optional: dim the menu bar and the Dock too. Each one clears when the pointer is over it, and both clear when you click the desktop. You can blur them like the background or keep them unblurred.
 - Keep only the active window clear, or all the windows of its app that sit in front of the others.
 - With several displays, keep one window clear on each, or dim every display except the active one.
 - The veil goes away on the desktop, in full screen, in Mission Control, and while an app from your pause list is in front.
@@ -26,7 +26,7 @@ mHAZE needs macOS 14 or later and works without any permission. If you allow Acc
 
 ## Français
 
-mHAZE assombrit tout ce qui se trouve derrière la fenêtre où vous travaillez, et suit quand vous changez de fenêtre. L'intensité, le flou, la durée du fondu et la couleur se règlent, avec un voile différent pour le mode clair et le mode sombre si vous le souhaitez. Le voile disparaît sur le bureau, en plein écran, dans Mission Control et avec les applis de votre liste de pause. Aucune autorisation n'est nécessaire ; l'accessibilité, facultative, rend le suivi immédiat entre les fenêtres d'une même appli. En option, la barre des menus et le Dock sont voilés aussi : chacun redevient net au survol, et les deux quand vous cliquez sur le bureau. Ils ont leur propre réglage de flou.
+mHAZE assombrit tout ce qui se trouve derrière la fenêtre où vous travaillez, et suit quand vous changez de fenêtre. L'intensité, le flou, la durée du fondu et la couleur se règlent, avec un voile différent pour le mode clair et le mode sombre si vous le souhaitez. Le voile disparaît sur le bureau, en plein écran, dans Mission Control et avec les applis de votre liste de pause. Aucune autorisation n'est nécessaire ; l'accessibilité, facultative, rend le suivi immédiat entre les fenêtres d'une même appli. En option, la barre des menus et le Dock sont voilés aussi : chacun redevient net au survol, et les deux quand vous cliquez sur le bureau. Vous pouvez les flouter comme l'arrière-plan ou les laisser sans flou.
 
 ## Development
 
