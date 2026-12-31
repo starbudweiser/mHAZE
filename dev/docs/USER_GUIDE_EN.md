@@ -57,7 +57,7 @@ Click the shortcut in the window, then type the new combination. It needs ⌘, �
 
 ## App settings
 
-The "Settings" button in the window holds open at login, Accessibility, appearance (light, dark, auto), language (French, English, Spanish, Italian), the highly legible font, text size (100 to 150%), interface size (90 to 150%, or ⌥ + and ⌥ −) and updates.
+The "Settings" button in the window holds open at login, control of the Mac, appearance (light, dark, auto), language (French, English, Spanish, Italian), the highly legible font, text size (100 to 150%), interface size (90 to 150%, or ⌥ + and ⌥ −) and updates.
 
 ![The settings](img/settings-en.png)
 
@@ -65,7 +65,7 @@ Updates install automatically while the matching switch is on. "Check now" looks
 
 ## Common questions
 
-**The veil lags when I switch windows with the keyboard.** Without Accessibility, switching between windows of the same app can take about a second. Allow it in Settings for immediate tracking.
+**The veil lags when I switch windows with the keyboard.** Without permission to control the Mac, switching between windows of the same app can take about a second. For immediate tracking, click "Allow" in Settings. On macOS 27.3 or later, mHAZE shows the steps beside System Settings. This permission is optional.
 
 **The blur setting is gone.** It relies on a private macOS interface that a system update can remove. The rest of the app keeps working.
 

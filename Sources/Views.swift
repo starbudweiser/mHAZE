@@ -191,7 +191,7 @@ struct SettingsSheet: View {
             group {
                 row(L.t("set.login")) { Switch(label: L.t("set.login"), on: m.atLogin) { m.setLogin(!m.atLogin) } }
                 row(L.t("set.ax"), hint: L.t("set.axHint"), last: true) {
-                    if m.trusted { Text(L.t("set.granted")).font(ui(13, .semibold)).foregroundStyle(C.success) } else { Button(L.t("set.grant")) { m.askAccessibility() }.buttonStyle(MatButton()) }
+                    if m.trusted { Text(L.t("set.granted")).font(ui(13, .semibold)).foregroundStyle(C.success) } else { Button(L.t("set.grant")) { SystemAccess.request() }.buttonStyle(MatButton()) }
                 }
             }
             group {

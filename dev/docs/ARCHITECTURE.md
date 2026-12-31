@@ -23,7 +23,7 @@ Swift natif (AppKit pour le voile, SwiftUI pour la fenêtre), macOS 14 ou plus, 
 ## Détection de la fenêtre active
 
 - Sans autorisation : notifications d'activation d'appli, de Space et d'écran, plus une relecture de la liste des fenêtres après un clic et chaque seconde.
-- Avec l'accessibilité : `AXObserver` sur l'appli active, qui signale aussitôt un changement de fenêtre dans la même appli ; relecture toutes les 3 secondes. Aucune relecture en pause ou écran éteint.
+- Avec l'accès au Mac, facultatif (`SystemAccess.swift` ; un accès limité à quelques apps sert pour celles-là) : `AXObserver` sur l'appli active, qui signale aussitôt un changement de fenêtre dans la même appli ; relecture toutes les 3 secondes. Aucune relecture en pause ou écran éteint.
 
 ## Vérifié sur ce Mac (macOS 27.3, deux écrans, 24/12/2026)
 
@@ -36,7 +36,7 @@ Fondu entre deux fenêtres (assombrissement cumulé constant), bureau, deux fen�
 
 ## Barre des menus et Dock
 
-`Edges.swift`, option coupée par défaut. Une bande par élément, d'un bord à l'autre de l'écran, sur les écrans où le voile principal est affiché. Elle ne dépend que de la zone utile de l'écran (`visibleFrame`), donc pas de la forme du Dock : une appli ouverte, une autre taille ou un autre côté ne demandent aucun calcul de contour, ni l'accessibilité.
+`Edges.swift`, option coupée par défaut. Une bande par élément, d'un bord à l'autre de l'écran, sur les écrans où le voile principal est affiché. Elle ne dépend que de la zone utile de l'écran (`visibleFrame`), donc pas de la forme du Dock : une appli ouverte, une autre taille ou un autre côté ne demandent aucun calcul de contour, ni autorisation.
 
 - Niveaux : 26 pour la barre des menus, 21 pour le Dock, donc au-dessus d'eux. Au survol, la bande passe dessous (23 et 19) : l'élément est net et le fond reste voilé.
 - Aucun recouvrement : le voile principal s'arrête aux bandes. Superposés, les deux assombriraient et flouteraient deux fois le fond.

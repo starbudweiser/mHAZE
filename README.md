@@ -22,11 +22,11 @@
 
 The blur relies on a private macOS interface that a system update could break; if it is missing, the setting disappears.
 
-mHAZE needs macOS 14 or later and works without any permission. If you allow Accessibility, it follows windows of the same app at once; otherwise a keyboard switch such as ⌘` can take about a second.
+mHAZE needs macOS 14 or later and works without any permission. If you allow it to control the Mac (optional), it follows windows of the same app at once; otherwise a keyboard switch such as ⌘` can take about a second.
 
 ## Français
 
-mHAZE assombrit tout ce qui se trouve derrière la fenêtre où vous travaillez, et suit quand vous changez de fenêtre. L'intensité, le flou, la durée du fondu et la couleur se règlent, avec un voile différent pour le mode clair et le mode sombre si vous le souhaitez. Le voile disparaît sur le bureau, en plein écran, dans Mission Control et avec les applis de votre liste de pause. Aucune autorisation n'est nécessaire ; l'accessibilité, facultative, rend le suivi immédiat entre les fenêtres d'une même appli. En option, la barre des menus et le Dock sont voilés aussi : chacun redevient net au survol, et les deux quand vous cliquez sur le bureau. Vous pouvez les flouter comme l'arrière-plan ou les laisser sans flou.
+mHAZE assombrit tout ce qui se trouve derrière la fenêtre où vous travaillez, et suit quand vous changez de fenêtre. L'intensité, le flou, la durée du fondu et la couleur se règlent, avec un voile différent pour le mode clair et le mode sombre si vous le souhaitez. Le voile disparaît sur le bureau, en plein écran, dans Mission Control et avec les applis de votre liste de pause. Aucune autorisation n'est nécessaire ; le contrôle du Mac, facultatif, rend le suivi immédiat entre les fenêtres d'une même appli. En option, la barre des menus et le Dock sont voilés aussi : chacun redevient net au survol, et les deux quand vous cliquez sur le bureau. Vous pouvez les flouter comme l'arrière-plan ou les laisser sans flou.
 
 ## Development
 

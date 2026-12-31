@@ -35,8 +35,8 @@ d.add(title(S, ("En quatre gestes", "In four moves")) +
               "<b>Click.</b> A panel offers pause, intensity, settings and Quit. A right-click opens the menu."),
              ("<b>Couper quand il faut.</b> ⌃⌥⌘H met le voile en pause et le rétablit ; vous pouvez choisir un autre raccourci.",
               "<b>Turn it off when needed.</b> ⌃⌥⌘H pauses the veil and brings it back; you can choose another shortcut.")]) +
-      note(("Aucune autorisation n'est nécessaire. L'accessibilité, facultative, rend immédiat le suivi entre les fenêtres d'une même appli.",
-            "No permission is required. Accessibility is optional and makes mHAZE follow windows of the same app at once.")), S)
+      note(("Aucune autorisation n'est nécessaire. Le contrôle du Mac, facultatif, rend immédiat le suivi entre les fenêtres d'une même appli.",
+            "No permission is required. Control of the Mac is optional and makes mHAZE follow windows of the same app at once.")), S)
 
 S = ("En bref", "At a glance")
 d.opener(3, S, ("Fiche technique et limites connues.", "Technical facts and known limits."), "ch-pile.jpg", ("En bref", "At a glance"))

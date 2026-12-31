@@ -68,6 +68,8 @@ enum SelfTest {
         HotKey.suspend()
         Model.shared.config = Config()
         check("textes complets : \(L.problems())", L.problems().isEmpty)
+        SystemAccess.setUp(lang: { L.code }, why: L.table["access.why"] ?? [])
+        check("marche à suivre de l'autorisation \(SystemAccess.problems())", SystemAccess.problems().isEmpty && SystemAccess.steps().count == 4)
         // Aucun texte à une ligne plus large que sa place, dans les 4 langues et aux 4 tailles.
         let m = Model.shared; m.preview = true; m.config.split = true
         for lang in L.codes { for scale in Sizes.texts { for legible in [false, true] {

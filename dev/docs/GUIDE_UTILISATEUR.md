@@ -57,7 +57,7 @@ Cliquez sur le raccourci dans la fenêtre, puis tapez la nouvelle combinaison. E
 
 ## Réglages de l'appli
 
-Le bouton « Réglages » de la fenêtre regroupe l'ouverture au démarrage, l'accessibilité, l'apparence (clair, sombre, auto), la langue (français, anglais, espagnol, italien), la police très lisible, la taille du texte (100 à 150 %), la taille de l'interface (90 à 150 %, ou ⌥ + et ⌥ −) et les mises à jour.
+Le bouton « Réglages » de la fenêtre regroupe l'ouverture au démarrage, le contrôle du Mac, l'apparence (clair, sombre, auto), la langue (français, anglais, espagnol, italien), la police très lisible, la taille du texte (100 à 150 %), la taille de l'interface (90 à 150 %, ou ⌥ + et ⌥ −) et les mises à jour.
 
 ![Les réglages](img/settings-fr.png)
 
@@ -65,7 +65,7 @@ Les mises à jour s'installent automatiquement tant que l'interrupteur correspon
 
 ## Questions courantes
 
-**Le voile tarde quand je change de fenêtre au clavier.** Sans l'accessibilité, un passage d'une fenêtre à l'autre dans la même appli peut prendre environ une seconde. Autorisez-la dans les réglages pour un suivi immédiat.
+**Le voile tarde quand je change de fenêtre au clavier.** Sans l'autorisation de contrôler le Mac, un passage d'une fenêtre à l'autre dans la même appli peut prendre environ une seconde. Pour un suivi immédiat, cliquez sur « Autoriser » dans les réglages. Avec macOS 27.3 ou plus récent, mHAZE affiche la marche à suivre à côté de Réglages Système. Cette autorisation est facultative.
 
 **Le flou a disparu des réglages.** Il repose sur une interface privée de macOS qu'une mise à jour du système peut retirer. Le reste de l'appli continue de fonctionner.
 

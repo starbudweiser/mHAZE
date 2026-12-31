@@ -64,7 +64,7 @@ final class Model: ObservableObject {
         if let app, app.processIdentifier != getpid() { frontApp = app }
         if trusted != now { trusted = now }
     }
-    func refreshSystem() { trusted = AXIsProcessTrusted(); atLogin = SMAppService.mainApp.status == .enabled }
+    func refreshSystem() { trusted = SystemAccess.state != .none; atLogin = SMAppService.mainApp.status == .enabled }
 
     func setLogin(_ on: Bool) {
         do { if on { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() } } catch {
@@ -73,7 +73,6 @@ final class Model: ObservableObject {
         }
         atLogin = SMAppService.mainApp.status == .enabled
     }
-    func askAccessibility() { _ = AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary) }
 
     func nudge(_ delta: Double) {
         let v = config[keyPath: active].intensity

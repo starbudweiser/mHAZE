@@ -1,5 +1,5 @@
 // mHAZE — suit la fenêtre active et range les voiles. Sans autorisation : notifications du système, clics et relecture
-// chaque seconde. Avec l'accessibilité : l'appli active signale elle-même le changement de fenêtre, relecture toutes les 3 s.
+// chaque seconde. Avec l'accès au Mac, facultatif et utile même limité à quelques apps : l'appli active signale elle-même le changement de fenêtre, relecture toutes les 3 s.
 // En pause ou écran éteint : plus aucune relecture.
 import AppKit
 import ApplicationServices
@@ -86,7 +86,7 @@ final class FocusWatcher {
         guard started else { return }
         let config = Model.shared.config
         let app = NSWorkspace.shared.frontmostApplication
-        let trusted = AXIsProcessTrusted()
+        let trusted = SystemAccess.state != .none
         observe(app, trusted)
         schedule()
         let screens = NSScreen.screens
@@ -134,7 +134,7 @@ final class FocusWatcher {
         }
     }
 
-    /// Accessibilité accordée : l'appli active prévient quand sa fenêtre principale change.
+    /// Accès donné : l'appli active prévient quand sa fenêtre principale change.
     private func observe(_ app: NSRunningApplication?, _ trusted: Bool) {
         let pid = trusted ? app?.processIdentifier ?? 0 : 0
         guard pid != axPid else { return }

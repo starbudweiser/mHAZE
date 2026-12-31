@@ -16,7 +16,7 @@ d.add(title(S, ("Un voile clair, un voile sombre", "A light veil and a dark veil
   + shot("split", ("Avec les réglages séparés, le choix Clair ou Sombre indique quel voile vous réglez.", "With separate settings, the Light or Dark choice shows which veil you are editing."), width="112mm")
   + text("mHAZE applique le voile qui correspond à l'apparence du Mac et en change avec elle.", "mHAZE applies the veil that matches the Mac's appearance and switches with it."), S)
 d.add(title(S, ("Réglages", "Settings"))
-  + shot("settings", ("Démarrage, accessibilité, apparence, langue, textes et mises à jour.", "Login, accessibility, appearance, language, text and updates."), width="112mm")
+  + shot("settings", ("Démarrage, contrôle du Mac, apparence, langue, textes et mises à jour.", "Login, control of the Mac, appearance, language, text and updates."), width="112mm")
   + text("La taille du texte agit sur les textes seuls, celle de l'interface agrandit toute la fenêtre (⌥ + et ⌥ −).", "Text size only affects text; interface size enlarges the whole window (⌥ + and ⌥ −)."), S)
 S = ("L'icône", "The icon")
 d.opener(2, S, ("Au quotidien, l'icône de la barre des menus suffit.", "Day to day, the menu bar icon is all you need."), "ch-icone.jpg", ("Chapitre 2", "Chapter 2"), right=True)

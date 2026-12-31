@@ -59,6 +59,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         termination = DispatchSource.makeSignalSource(signal: SIGTERM, queue: .main)
         termination?.setEventHandler { NSApp.terminate(nil) }
         termination?.resume()
+        SystemAccess.isOptional = true
+        SystemAccess.setUp(lang: { L.code }, why: L.table["access.why"] ?? [], font: { size, weight in ui(size, weight == .bold ? .bold : weight == .semibold ? .semibold : .regular) },
+                           textScale: { Sizes.text })
         UpdateEngine.shared.configure(repo: "mHAZE", lang: { L.code }, brandName: Brand.name)
         UpdateEngine.shared.autoInstall = { MainActor.assumeIsolated { Model.shared.config.autoUpdate } }
         if !Self.isDev { UpdateEngine.shared.start() }
